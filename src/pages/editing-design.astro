@@ -1,0 +1,120 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import PricingTables from '../components/PricingTables.astro';
+import PricingCalculator from '../components/PricingCalculator.astro';
+import PortfolioSection from '../components/PortfolioSection.astro';
+import FAQ from '../components/FAQ.astro';
+import ContactSection from '../components/ContactSection.astro';
+import WhatsAppFloating from '../components/WhatsAppFloating.astro';
+import Footer from '../components/Footer.astro';
+
+const designServices = [
+  { icon: "🎬", title: "Video Reels, TikTok & Shorts", desc: "Editing video vertikal dinamis dengan kinetic subtitle, SFX, background music kekinian, dan pacing cepat." },
+  { icon: "📱", title: "Feed & Story Instagram", desc: "Desain visual carousel estetik, template promosi produk, banner diskon, dan konten edukasi bernilai tinggi." },
+  { icon: "✨", title: "Logo & Brand Identity", desc: "Desain logo original, filosofis, vector master file (AI/EPS/PNG), serta panduan palet warna dan tipografi brand." },
+  { icon: "🎨", title: "Desain UI/UX & Figma", desc: "Wireframing dan prototyping antarmuka website dan aplikasi mobile modern yang ramah pengguna." },
+  { icon: "🖼️", title: "Banner, Spanduk & Poster", desc: "Desain materi promosi offline/cetak resolusi tinggi siap cetak tanpa pecah untuk event atau toko fisik." },
+  { icon: "⚡", title: "Revisi Cepat & File Lengkap", desc: "Gratis revisi sampai cocok dan penyerahan file lengkap format HD (JPG, PNG, PDF, MP4)." }
+];
+---
+
+<Layout 
+  title="Jasa Editing Video & Desain Grafis Estetik - BANAYA.ID"
+  description="Jasa editing video Reels/TikTok/Shorts, desain feed Instagram, logo branding UMKM, dan materi promosi visual berkualitas tinggi dengan harga terjangkau."
+>
+  <Navbar activePage="design" />
+
+  <main>
+    <section class="section design-hero">
+      <div class="container text-center">
+        <div class="section-badge purple">
+          <span>🎨 Jasa Editing &amp; Desain BANAYA.ID</span>
+        </div>
+        <h1 class="hero-page-title">
+          Tingkatkan Daya Tarik Visual Anda dengan <br />
+          <span class="text-gradient-purple">Desain Grafis &amp; Video Estetik Siap Viral</span>
+        </h1>
+        <p class="hero-page-subtitle">
+          Dari konten media sosial, video Reels dinamis, branding logo usaha, hingga banner promosi. Kami bantu bisnis Anda tampil standout di mata audiens.
+        </p>
+
+        <div class="hero-cta-group">
+          <a 
+            href="https://wa.me/6281234567890?text=Halo%20BANAYA.ID,%20saya%20tertarik%20dengan%20jasa%20Editing%20Video/Desain%20Grafis" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            class="btn btn-purple btn-lg"
+          >
+            <span>Pesan Desain via WA</span>
+          </a>
+          <a href="#kalkulator-harga" class="btn btn-outline btn-lg">
+            <span>Lihat Paket Harga</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kategori Desain & Editing -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-badge purple"><span>Layanan Kreatif</span></div>
+          <h2 class="section-title">Kategori Editing Video &amp; Desain Grafis</h2>
+        </div>
+
+        <div class="grid-3">
+          {designServices.map((d) => (
+            <div class="glass-card glow-purple">
+              <div style="font-size: 2rem; margin-bottom: 1rem;">{d.icon}</div>
+              <h3 style="font-size: 1.15rem; color: #fff; margin-bottom: 0.5rem;">{d.title}</h3>
+              <p style="font-size: 0.88rem; line-height: 1.5; color: var(--text-muted);">{d.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Tables & Calculator -->
+    <PricingTables defaultService="editing-design" showHeader={true} />
+    <PricingCalculator />
+
+    <!-- Portfolio Desain & Video -->
+    <PortfolioSection initialFilter="editing-design" showAllHeader={true} />
+
+    <!-- FAQ & Contact -->
+    <FAQ />
+    <ContactSection />
+  </main>
+
+  <Footer />
+  <WhatsAppFloating />
+</Layout>
+
+<style>
+  .design-hero {
+    padding-top: 4.5rem;
+    padding-bottom: 3.5rem;
+    text-align: center;
+  }
+
+  .hero-page-title {
+    max-width: 900px;
+    margin: 1.25rem auto 1.25rem auto;
+  }
+
+  .hero-page-subtitle {
+    max-width: 720px;
+    margin: 0 auto 2.25rem auto;
+    font-size: 1.15rem;
+    line-height: 1.7;
+    color: #cbd5e1;
+  }
+
+  .hero-cta-group {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+</style>

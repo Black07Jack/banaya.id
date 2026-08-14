@@ -1,0 +1,99 @@
+---
+const reasons = [
+  {
+    icon: "⚡",
+    title: "Pengerjaan Kilat & Tepat Waktu",
+    desc: "Mengejar deadline mepet? Kami menyediakan opsi pengerjaan kilat express 6 - 24 jam selesai dengan kualitas tetap terjaga prima.",
+    glowClass: "glow-cyan"
+  },
+  {
+    icon: "💎",
+    title: "Desain Eksklusif & Modern",
+    desc: "Setiap karya didesain custom dengan estetika terkini (Glassmorphism, Luminous Glow, High-Conversion UX), bukan sekadar template gratisan pasaran.",
+    glowClass: "glow-gold"
+  },
+  {
+    icon: "🛡️",
+    title: "Garansi Bebas Revisi Sampai Puas",
+    desc: "Kami tidak akan berhenti sebelum Anda tersenyum puas dengan hasilnya. Fasilitas revisi gratis kami berikan tanpa prosedur berbelit-belit.",
+    glowClass: "glow-emerald"
+  },
+  {
+    icon: "🔒",
+    title: "Privasi & Kerahasiaan 100% Aman",
+    desc: "Khusus untuk joki tugas & skripsi, identitas, asal kampus, dan data dokumen Anda dijamin rahasia mutlak dan tidak akan dipublikasikan.",
+    glowClass: "glow-purple"
+  },
+  {
+    icon: "💰",
+    title: "Harga Bersahabat & Transparan",
+    desc: "Biaya terjangkau dengan spesifikasi transparan tanpa ada biaya tersembunyi di kemudian hari. Bisa bayar DP 50% terlebih dahulu.",
+    glowClass: "glow-cyan"
+  },
+  {
+    icon: "💬",
+    title: "Konsultasi & Support Ramah 24/7",
+    desc: "Tim support kami siap merespons kebutuhan dan pertanyaan Anda kapan saja melalui WhatsApp dengan komunikasi yang santun dan solutif.",
+    glowClass: "glow-emerald"
+  }
+];
+---
+
+<section class="section why-us-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge emerald">
+        <span>⭐ Kenapa Memilih BANAYA.ID?</span>
+      </div>
+      <h2 class="section-title">
+        Dedikasi Kualitas Terbaik untuk <br />
+        <span class="text-gradient-emerald">Setiap Karya &amp; Kepuasan Anda</span>
+      </h2>
+      <p class="section-subtitle">
+        Alasan mengapa ratusan pemilik bisnis, calon pengantin, dan mahasiswa mempercayakan kebutuhan digital &amp; kreatif mereka kepada BANAYA.ID.
+      </p>
+    </div>
+
+    <div class="grid-3 why-grid">
+      {reasons.map((item) => (
+        <div class={`glass-card why-card ${item.glowClass}`}>
+          <div class="why-icon-box">{item.icon}</div>
+          <h3 class="why-title">{item.title}</h3>
+          <p class="why-desc">{item.desc}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .why-us-section {
+    position: relative;
+  }
+
+  .why-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 2rem;
+  }
+
+  .why-icon-box {
+    font-size: 2.2rem;
+    margin-bottom: 1.25rem;
+    line-height: 1;
+  }
+
+  .why-title {
+    font-size: 1.25rem;
+    color: #ffffff;
+    margin-bottom: 0.65rem;
+    line-height: 1.3;
+  }
+
+  .why-desc {
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+  }
+</style>

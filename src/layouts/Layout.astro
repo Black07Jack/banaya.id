@@ -1,0 +1,80 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonical?: string;
+  image?: string;
+  type?: string;
+}
+
+const {
+  title = "BANAYA.ID - Jasa Pembuatan Website, Undangan Digital, Joki Tugas IT & Desain Grafis",
+  description = "Solusi All-in-One Digital & Kreatif BANAYA.ID: Jasa Pembuatan Website Modern, Undangan Digital Interaktif, Joki Tugas Coding IT, dan Editing Video & Desain Grafis Profesional. Cepat, Bergaransi, & Bebas Revisi.",
+  canonical = "https://banaya.id",
+  image = "/favicon.svg",
+  type = "website"
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- Primary Meta Tags -->
+    <title>{title}</title>
+    <meta name="title" content={title} />
+    <meta name="description" content={description} />
+    <meta name="keywords" content="jasa pembuatan website, jasa undangan digital, undangan pernikahan web, joki tugas coding, joki tugas it, joki makalah, editing video reels, desain grafis instagram, banaya id" />
+    <meta name="author" content="BANAYA.ID" />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={image} />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content={canonical} />
+    <meta property="twitter:title" content={title} />
+    <meta property="twitter:description" content={description} />
+    <meta property="twitter:image" content={image} />
+
+    <!-- Structured Data (JSON-LD) for Local Business / Professional Service -->
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "ProfessionalService",
+      "name": "BANAYA.ID",
+      "image": "https://banaya.id/favicon.svg",
+      "description": "Penyedia Jasa Pembuatan Website, Undangan Digital, Joki Tugas IT & Desain Grafis Profesional di Indonesia.",
+      "url": "https://banaya.id",
+      "telephone": "+6281234567890",
+      "priceRange": "Rp 25.000 - Rp 1.999.000",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "ID"
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        "opens": "08:00",
+        "closes": "23:00"
+      },
+      "sameAs": [
+        "https://instagram.com/banaya.id",
+        "https://tiktok.com/@banaya.id"
+      ]
+    })} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

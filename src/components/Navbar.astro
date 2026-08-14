@@ -1,0 +1,423 @@
+---
+interface Props {
+  activePage?: string;
+}
+
+const { activePage = "home" } = Astro.props;
+
+const navLinks = [
+  { href: "/", label: "Beranda", key: "home" },
+  { href: "/website", label: "Jasa Website", key: "website", badge: "Populer", badgeColor: "cyan" },
+  { href: "/undangan-digital", label: "Undangan Digital", key: "undangan", badge: "Favorit", badgeColor: "gold" },
+  { href: "/joki-tugas", label: "Joki Tugas & IT", key: "tugas", badge: "Express", badgeColor: "emerald" },
+  { href: "/editing-design", label: "Editing & Desain", key: "design", badge: "Kreatif", badgeColor: "purple" },
+  { href: "/portofolio", label: "Portofolio", key: "portofolio" },
+  { href: "/kontak", label: "Kontak", key: "kontak" }
+];
+---
+
+<header class="navbar-wrapper">
+  <div class="container navbar-container">
+    <!-- Brand Logo -->
+    <a href="/" class="brand-logo" aria-label="BANAYA.ID Home">
+      <div class="logo-icon-wrapper">
+        <svg width="28" height="28" viewBox="0 0 120 120" fill="none">
+          <rect width="120" height="120" rx="28" fill="#080c14" />
+          <path d="M38 30 H64 C76 30 84 37 84 48 C84 55 79 61 72 63 C81 66 86 73 86 82 C86 94 76 102 62 102 H38 V30 Z M52 42 V58 H63 C69 58 73 54 73 50 C73 45 69 42 63 42 H52 Z M52 70 V90 H63 C70 90 74 86 74 80 C74 74 70 70 63 70 H52 Z" fill="url(#navLogoGrad)" />
+          <circle cx="94" cy="94" r="7" fill="#ffd200" />
+          <defs>
+            <linearGradient id="navLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#00f2fe" />
+              <stop offset="50%" stop-color="#4facfe" />
+              <stop offset="100%" stop-color="#a855f7" />
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <span class="brand-name">BANAYA<span class="brand-dot">.ID</span></span>
+        <span class="brand-tagline">DIGITAL &amp; CREATIVE STUDIO</span>
+      </div>
+    </a>
+
+    <!-- Desktop Nav Links -->
+    <nav class="desktop-nav" aria-label="Main Navigation">
+      <ul class="nav-list">
+        {navLinks.map((item) => (
+          <li class="nav-item">
+            <a 
+              href={item.href} 
+              class={`nav-link ${activePage === item.key ? 'active' : ''}`}
+            >
+              {item.label}
+              {item.badge && (
+                <span class={`nav-badge nav-badge-${item.badgeColor}`}>{item.badge}</span>
+              )}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <!-- Header Actions -->
+    <div class="navbar-actions">
+      <a 
+        href="https://wa.me/6281234567890?text=Halo%20BANAYA.ID,%20saya%20mau%20konsultasi%20layanan" 
+        target="_blank" 
+        rel="noopener noreferrer"
+        class="btn btn-primary btn-sm nav-cta-btn"
+      >
+        <span class="pulse-indicator"></span>
+        <span>Konsultasi WA</span>
+      </a>
+
+      <!-- Mobile Hamburger Button -->
+      <button 
+        id="mobileMenuBtn" 
+        class="mobile-menu-toggle" 
+        aria-label="Buka Menu Navigasi"
+        aria-expanded="false"
+      >
+        <span class="bar bar-1"></span>
+        <span class="bar bar-2"></span>
+        <span class="bar bar-3"></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Drawer Menu -->
+  <div id="mobileDrawer" class="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer-backdrop" id="mobileDrawerBackdrop"></div>
+    <div class="mobile-drawer-content">
+      <div class="mobile-drawer-header">
+        <div class="brand-text">
+          <span class="brand-name">BANAYA<span class="brand-dot">.ID</span></span>
+        </div>
+        <button id="closeDrawerBtn" class="close-drawer-btn" aria-label="Tutup Menu">
+          ✕
+        </button>
+      </div>
+
+      <ul class="mobile-nav-list">
+        {navLinks.map((item) => (
+          <li>
+            <a 
+              href={item.href} 
+              class={`mobile-nav-link ${activePage === item.key ? 'active' : ''}`}
+            >
+              <span>{item.label}</span>
+              {item.badge && (
+                <span class={`nav-badge nav-badge-${item.badgeColor}`}>{item.badge}</span>
+              )}
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <div class="mobile-drawer-footer">
+        <a 
+          href="https://wa.me/6281234567890?text=Halo%20BANAYA.ID,%20saya%20mau%20konsultasi%20layanan" 
+          target="_blank" 
+          rel="noopener noreferrer"
+          class="btn btn-wa btn-lg mobile-cta-btn"
+        >
+          <span>Chat WhatsApp Sekarang</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+  .navbar-wrapper {
+    position: sticky;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    background: rgba(7, 10, 18, 0.75);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border-subtle);
+    transition: all 0.3s ease;
+  }
+
+  .navbar-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 76px;
+  }
+
+  .brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+  }
+
+  .logo-icon-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0, 242, 254, 0.3);
+  }
+
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .brand-name {
+    font-family: var(--font-heading);
+    font-size: 1.35rem;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+    line-height: 1.1;
+  }
+
+  .brand-dot {
+    background: var(--grad-cyan-blue);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .brand-tagline {
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--accent-cyan);
+    font-family: var(--font-heading);
+  }
+
+  .desktop-nav {
+    display: flex;
+    align-items: center;
+  }
+
+  .nav-list {
+    display: flex;
+    align-items: center;
+    gap: 1.35rem;
+    list-style: none;
+  }
+
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    padding: 0.4rem 0.2rem;
+    position: relative;
+    transition: color 0.2s ease;
+  }
+
+  .nav-link:hover {
+    color: #ffffff;
+  }
+
+  .nav-link.active {
+    color: var(--accent-cyan);
+    font-weight: 600;
+  }
+
+  .nav-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--grad-cyan-blue);
+    border-radius: 2px;
+  }
+
+  .nav-badge {
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 0.15rem 0.45rem;
+    border-radius: 6px;
+    line-height: 1;
+  }
+
+  .nav-badge-cyan { background: rgba(0, 242, 254, 0.15); color: var(--accent-cyan); border: 1px solid rgba(0, 242, 254, 0.3); }
+  .nav-badge-gold { background: rgba(255, 210, 0, 0.15); color: var(--accent-gold); border: 1px solid rgba(255, 210, 0, 0.3); }
+  .nav-badge-emerald { background: rgba(16, 185, 129, 0.15); color: var(--accent-emerald); border: 1px solid rgba(16, 185, 129, 0.3); }
+  .nav-badge-purple { background: rgba(168, 85, 247, 0.15); color: var(--accent-purple); border: 1px solid rgba(168, 85, 247, 0.3); }
+
+  .navbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+  }
+
+  .mobile-menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 32px;
+    height: 22px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    z-index: 110;
+  }
+
+  .mobile-menu-toggle .bar {
+    width: 100%;
+    height: 2px;
+    background-color: #ffffff;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+  }
+
+  /* Mobile Drawer Styles */
+  .mobile-drawer {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 200;
+  }
+
+  .mobile-drawer.is-open {
+    display: block;
+  }
+
+  .mobile-drawer-backdrop {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(8px);
+  }
+
+  .mobile-drawer-content {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 82%;
+    max-width: 340px;
+    height: 100%;
+    background: var(--bg-secondary);
+    border-left: 1px solid var(--border-glass);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: -10px 0 30px rgba(0, 0, 0, 0.6);
+    animation: slideLeft 0.3s ease;
+  }
+
+  @keyframes slideLeft {
+    from { transform: translateX(100%); }
+    to { transform: translateX(0); }
+  }
+
+  .mobile-drawer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .close-drawer-btn {
+    background: rgba(255, 255, 255, 0.08);
+    border: none;
+    color: #ffffff;
+    font-size: 1.2rem;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  .mobile-nav-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    margin-top: 1.5rem;
+    flex-grow: 1;
+    overflow-y: auto;
+  }
+
+  .mobile-nav-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-sm);
+    color: var(--text-muted);
+    font-weight: 500;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid transparent;
+  }
+
+  .mobile-nav-link:hover, .mobile-nav-link.active {
+    background: rgba(0, 242, 254, 0.08);
+    color: #ffffff;
+    border-color: rgba(0, 242, 254, 0.2);
+  }
+
+  .mobile-cta-btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  @media (max-width: 1024px) {
+    .desktop-nav {
+      display: none;
+    }
+    .nav-cta-btn {
+      display: none;
+    }
+    .mobile-menu-toggle {
+      display: flex;
+    }
+  }
+</style>
+
+<script>
+  function setupMobileMenu() {
+    const btn = document.getElementById('mobileMenuBtn');
+    const drawer = document.getElementById('mobileDrawer');
+    const closeBtn = document.getElementById('closeDrawerBtn');
+    const backdrop = document.getElementById('mobileDrawerBackdrop');
+
+    if (!btn || !drawer) return;
+
+    function openMenu() {
+      drawer.classList.add('is-open');
+      drawer.setAttribute('aria-hidden', 'false');
+      btn.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeMenu() {
+      drawer.classList.remove('is-open');
+      drawer.setAttribute('aria-hidden', 'true');
+      btn.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+
+    btn.addEventListener('click', openMenu);
+    if (closeBtn) closeBtn.addEventListener('click', closeMenu);
+    if (backdrop) backdrop.addEventListener('click', closeMenu);
+  }
+
+  document.addEventListener('DOMContentLoaded', setupMobileMenu);
+</script>

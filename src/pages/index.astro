@@ -1,0 +1,66 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import ServicesGrid from '../components/ServicesGrid.astro';
+import LivePreviewShowcase from '../components/LivePreviewShowcase.astro';
+import PricingCalculator from '../components/PricingCalculator.astro';
+import PortfolioSection from '../components/PortfolioSection.astro';
+import PricingTables from '../components/PricingTables.astro';
+import WhyUs from '../components/WhyUs.astro';
+import OrderFlow from '../components/OrderFlow.astro';
+import Testimonials from '../components/Testimonials.astro';
+import FAQ from '../components/FAQ.astro';
+import ContactSection from '../components/ContactSection.astro';
+import WhatsAppFloating from '../components/WhatsAppFloating.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout 
+  title="BANAYA.ID - Jasa Pembuatan Website, Undangan Digital, Joki Tugas IT & Desain Grafis"
+  description="BANAYA.ID: Solusi all-in-one jasa pembuatan website modern cepat, undangan digital interaktif, joki tugas & coding IT terpercaya, dan editing desain grafis berkualitas."
+>
+  <!-- Navbar -->
+  <Navbar activePage="home" />
+
+  <main>
+    <!-- 1. Hero Section -->
+    <Hero />
+
+    <!-- 2. Services Grid (4 Pillars) -->
+    <ServicesGrid />
+
+    <!-- 3. Interactive Digital Invitation Simulator -->
+    <LivePreviewShowcase />
+
+    <!-- 4. Interactive Price Calculator & WhatsApp Order Generator -->
+    <PricingCalculator />
+
+    <!-- 5. Filterable Portfolio Section -->
+    <PortfolioSection initialFilter="all" />
+
+    <!-- 6. Pricing Packages Table -->
+    <PricingTables defaultService="website" />
+
+    <!-- 7. Why Choose BANAYA.ID -->
+    <WhyUs />
+
+    <!-- 8. 4-Step Order Workflow -->
+    <OrderFlow />
+
+    <!-- 9. Testimonials & Client Reviews -->
+    <Testimonials />
+
+    <!-- 10. FAQ Accordion -->
+    <FAQ />
+
+    <!-- 11. Quick Contact Section -->
+    <ContactSection />
+  </main>
+
+  <!-- Footer -->
+  <Footer />
+
+  <!-- Floating WhatsApp Widget -->
+  <WhatsAppFloating />
+</Layout>

@@ -1,0 +1,106 @@
+---
+const steps = [
+  {
+    step: "01",
+    title: "Konsultasi & Pilih Paket",
+    desc: "Diskusikan kebutuhan Anda via WhatsApp atau gunakan kalkulator harga untuk memilih paket yang pas.",
+    icon: "💬"
+  },
+  {
+    step: "02",
+    title: "Kirim Materi & Data",
+    desc: "Kirimkan materi (teks/foto produk/detail acara/soal tugas/brief desain) serta pembayaran DP 50%.",
+    icon: "📤"
+  },
+  {
+    step: "03",
+    title: "Proses Pengerjaan Cepat",
+    desc: "Tim BANAYA.ID langsung mengerjakan pesanan Anda secara profesional sesuai tenggat waktu yang disepakati.",
+    icon: "⚙️"
+  },
+  {
+    step: "04",
+    title: "Review, Revisi & Serah Terima",
+    desc: "Cek hasil kerja kami. Bila ada masukan, kami revisi gratis hingga tuntas dan serah terima file/akses final.",
+    icon: "🎉"
+  }
+];
+---
+
+<section class="section order-flow-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge cyan">
+        <span>🚀 Alur Kerja Simpel</span>
+      </div>
+      <h2 class="section-title">
+        4 Langkah Mudah Mewujudkan <br />
+        <span class="text-gradient-cyan">Hasil Karya Impian Anda</span>
+      </h2>
+      <p class="section-subtitle">
+        Proses pemesanan praktis, transparan, dan tanpa ribet bersama tim BANAYA.ID.
+      </p>
+    </div>
+
+    <div class="grid-4 flow-grid">
+      {steps.map((item) => (
+        <div class="glass-card flow-card glow-cyan">
+          <div class="flow-card-top">
+            <span class="flow-step-number">{item.step}</span>
+            <span class="flow-icon">{item.icon}</span>
+          </div>
+          <h3 class="flow-title">{item.title}</h3>
+          <p class="flow-desc">{item.desc}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .order-flow-section {
+    position: relative;
+    background: radial-gradient(circle at 50% 50%, rgba(0, 242, 254, 0.03) 0%, transparent 60%);
+  }
+
+  .flow-card {
+    display: flex;
+    flex-direction: column;
+    padding: 1.75rem 1.5rem;
+    position: relative;
+  }
+
+  .flow-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.25rem;
+  }
+
+  .flow-step-number {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    font-weight: 900;
+    background: var(--grad-cyan-blue);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1;
+  }
+
+  .flow-icon {
+    font-size: 1.6rem;
+  }
+
+  .flow-title {
+    font-size: 1.15rem;
+    color: #ffffff;
+    margin-bottom: 0.6rem;
+    line-height: 1.3;
+  }
+
+  .flow-desc {
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: var(--text-muted);
+  }
+</style>

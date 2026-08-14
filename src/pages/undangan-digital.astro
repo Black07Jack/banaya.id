@@ -1,0 +1,124 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import LivePreviewShowcase from '../components/LivePreviewShowcase.astro';
+import PricingTables from '../components/PricingTables.astro';
+import PricingCalculator from '../components/PricingCalculator.astro';
+import PortfolioSection from '../components/PortfolioSection.astro';
+import FAQ from '../components/FAQ.astro';
+import ContactSection from '../components/ContactSection.astro';
+import WhatsAppFloating from '../components/WhatsAppFloating.astro';
+import Footer from '../components/Footer.astro';
+
+const inviteFeatures = [
+  { icon: "🎵", title: "Custom Musik Latar", desc: "Bebas pilih lagu romantis favorit format MP3 atau link lagu pilihan Anda." },
+  { icon: "⏳", title: "Countdown Timer", desc: "Hitung mundur hari, jam, dan menit menuju momen sakral secara realtime." },
+  { icon: "✉️", title: "RSVP & Doa Tamu", desc: "Formulir konfirmasi kehadiran tamu terhubung langsung ke WhatsApp & buku tamu." },
+  { icon: "📍", title: "Navigasi Google Maps", desc: "Penunjuk rute lokasi venue acara presisi agar tamu tidak tersesat." },
+  { icon: "💳", title: "Amplop Digital & QRIS", desc: "Fitur rekening hadiah BCA/Mandiri/BRI/DANA dan QRIS untuk kemudahan tamu." },
+  { icon: "👑", title: "Nama Tamu Unlimited", desc: "Kirim undangan ke ribuan tamu dengan nama personal otomatis tanpa batas kuota." }
+];
+---
+
+<Layout 
+  title="Jasa Undangan Digital Web & Video Elegan - BANAYA.ID"
+  description="Jasa pembuatan undangan digital pernikahan, khitanan, dan ulang tahun berbasis website & video animasi mewah. Fitur lengkap: musik, RSVP WA, maps, amplop digital, dan nama tamu tanpa batas."
+>
+  <Navbar activePage="undangan" />
+
+  <main>
+    <section class="section invite-hero">
+      <div class="container text-center">
+        <div class="section-badge gold">
+          <span>💌 Jasa Undangan Digital BANAYA.ID</span>
+        </div>
+        <h1 class="hero-page-title">
+          Bagikan Kabar Bahagia dengan <br />
+          <span class="text-gradient-gold">Undangan Digital Mewah &amp; Interaktif</span>
+        </h1>
+        <p class="hero-page-subtitle">
+          Solusi undangan pernikahan, khitanan, dan acara syukuran masa kini. Hemat biaya cetak, praktis dibagikan ke WhatsApp, tanpa batas kuota tamu, dan dilengkapi fitur kekinian.
+        </p>
+
+        <div class="hero-cta-group">
+          <a 
+            href="https://wa.me/6281234567890?text=Halo%20BANAYA.ID,%20saya%20ingin%20membuat%20Undangan%20Digital%20Pernikahan" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            class="btn btn-gold btn-lg"
+          >
+            <span>Pesan Undangan Sekarang</span>
+          </a>
+          <a href="#simulator-undangan" class="btn btn-outline btn-lg">
+            <span>Coba Live Simulator</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Live Simulator Showcase -->
+    <LivePreviewShowcase />
+
+    <!-- Feature Highlights -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-badge gold"><span>Fitur Unggulan</span></div>
+          <h2 class="section-title">Semua yang Dibutuhkan untuk Momen Spesial Anda</h2>
+        </div>
+
+        <div class="grid-3">
+          {inviteFeatures.map((f) => (
+            <div class="glass-card glow-gold">
+              <div style="font-size: 2rem; margin-bottom: 1rem;">{f.icon}</div>
+              <h3 style="font-size: 1.15rem; color: #fff; margin-bottom: 0.5rem;">{f.title}</h3>
+              <p style="font-size: 0.88rem; line-height: 1.5; color: var(--text-muted);">{f.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Tables & Calculator -->
+    <PricingTables defaultService="undangan-digital" showHeader={true} />
+    <PricingCalculator />
+
+    <!-- Portfolio Undangan -->
+    <PortfolioSection initialFilter="undangan-digital" showAllHeader={true} />
+
+    <!-- FAQ & Contact -->
+    <FAQ />
+    <ContactSection />
+  </main>
+
+  <Footer />
+  <WhatsAppFloating />
+</Layout>
+
+<style>
+  .invite-hero {
+    padding-top: 4.5rem;
+    padding-bottom: 3.5rem;
+    text-align: center;
+  }
+
+  .hero-page-title {
+    max-width: 900px;
+    margin: 1.25rem auto 1.25rem auto;
+  }
+
+  .hero-page-subtitle {
+    max-width: 720px;
+    margin: 0 auto 2.25rem auto;
+    font-size: 1.15rem;
+    line-height: 1.7;
+    color: #cbd5e1;
+  }
+
+  .hero-cta-group {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+</style>

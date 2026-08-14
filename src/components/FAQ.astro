@@ -1,0 +1,184 @@
+---
+import { faqs } from '../data/faq';
+---
+
+<section id="faq" class="section faq-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge cyan">
+        <span>❓ Pertanyaan Umum</span>
+      </div>
+      <h2 class="section-title">
+        Sering Ditanyakan Seputar <br />
+        <span class="text-gradient-cyan">Layanan &amp; Cara Kerja BANAYA.ID</span>
+      </h2>
+      <p class="section-subtitle">
+        Temukan jawaban cepat atas pertanyaan yang sering diajukan calon klien kami di bawah ini.
+      </p>
+    </div>
+
+    <div class="faq-container">
+      {faqs.map((cat, catIdx) => (
+        <div class="faq-category-block">
+          <h3 class="faq-cat-heading">{cat.category}</h3>
+          <div class="faq-accordion-group">
+            {cat.items.map((item, itemIdx) => (
+              <div class="glass-card faq-item">
+                <button 
+                  class="faq-question-btn" 
+                  aria-expanded="false"
+                  id={`faq-btn-${catIdx}-${itemIdx}`}
+                >
+                  <span class="faq-q-text">{item.q}</span>
+                  <span class="faq-icon-cross">+</span>
+                </button>
+                <div class="faq-answer-panel" id={`faq-ans-${catIdx}-${itemIdx}`}>
+                  <p>{item.a}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="faq-cta-footer">
+      <p>Masih memiliki pertanyaan lain yang belum terjawab?</p>
+      <a 
+        href="https://wa.me/6281234567890?text=Halo%20BANAYA.ID,%20saya%20ingin%20bertanya%20mengenai..."
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-primary btn-sm"
+      >
+        <span>Tanyakan Langsung ke Tim Support WA</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq-section {
+    position: relative;
+  }
+
+  .faq-container {
+    max-width: 860px;
+    margin: 0 auto 3rem auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+
+  .faq-cat-heading {
+    font-size: 1.15rem;
+    color: var(--accent-cyan);
+    margin-bottom: 1rem;
+    padding-left: 0.5rem;
+    border-left: 3px solid var(--accent-cyan);
+  }
+
+  .faq-accordion-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .faq-item {
+    padding: 0;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+
+  .faq-question-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem;
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    font-family: var(--font-heading);
+    font-size: 1.02rem;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .faq-question-btn:hover {
+    color: var(--accent-cyan);
+  }
+
+  .faq-icon-cross {
+    font-size: 1.4rem;
+    font-weight: 300;
+    color: var(--accent-cyan);
+    transition: transform 0.3s ease;
+    flex-shrink: 0;
+    line-height: 1;
+  }
+
+  .faq-question-btn.is-active .faq-icon-cross {
+    transform: rotate(45deg);
+  }
+
+  .faq-answer-panel {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s cubic-bezier(0, 1, 0, 1);
+    background: rgba(0, 0, 0, 0.2);
+  }
+
+  .faq-answer-panel.is-open {
+    max-height: 500px;
+    transition: max-height 0.35s cubic-bezier(1, 0, 1, 0);
+  }
+
+  .faq-answer-panel p {
+    padding: 1.25rem 1.5rem;
+    font-size: 0.92rem;
+    line-height: 1.65;
+    color: #cbd5e1;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .faq-cta-footer {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .faq-cta-footer p {
+    color: var(--text-muted);
+    font-size: 1rem;
+  }
+</style>
+
+<script>
+  function setupFaqAccordion() {
+    const questionButtons = document.querySelectorAll('.faq-question-btn');
+
+    questionButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const isOpen = btn.classList.contains('is-active');
+        const panel = btn.nextElementSibling as HTMLElement;
+
+        if (isOpen) {
+          btn.classList.remove('is-active');
+          btn.setAttribute('aria-expanded', 'false');
+          panel?.classList.remove('is-open');
+        } else {
+          btn.classList.add('is-active');
+          btn.setAttribute('aria-expanded', 'true');
+          panel?.classList.add('is-open');
+        }
+      });
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', setupFaqAccordion);
+</script>

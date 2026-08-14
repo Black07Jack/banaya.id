@@ -1,0 +1,239 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import PricingTables from '../components/PricingTables.astro';
+import PricingCalculator from '../components/PricingCalculator.astro';
+import PortfolioSection from '../components/PortfolioSection.astro';
+import FAQ from '../components/FAQ.astro';
+import ContactSection from '../components/ContactSection.astro';
+import WhatsAppFloating from '../components/WhatsAppFloating.astro';
+import Footer from '../components/Footer.astro';
+
+const webFeatures = [
+  { icon: "⚡", title: "Ultra Fast Speed", desc: "Optimasi skor Google PageSpeed 90+, rendering instan tanpa loading lambat." },
+  { icon: "📱", title: "100% Mobile Responsive", desc: "Tampilan rapi dan nyaman diakses di smartphone, tablet, maupun layar desktop." },
+  { icon: "🔍", title: "SEO Google Ready", desc: "Struktur metadata, schema JSON-LD, dan sitemap siap terindeks di mesin pencari." },
+  { icon: "💬", title: "WhatsApp Direct Order", desc: "Integrasi tombol order otomatis langsung ke chat WhatsApp penjualan Anda." },
+  { icon: "🔒", title: "Free Domain & SSL", desc: "Gratis nama domain .com / .my.id serta sertifikat keamanan SSL selamanya." },
+  { icon: "🛠️", title: "Mudah Dikelola", desc: "Dilengkapi video tutorial cara update konten dan produk tanpa perlu bisa koding." }
+];
+
+const webTypes = [
+  {
+    title: "Landing Page UMKM",
+    desc: "Single page dengan copy persuasif, cocok untuk promosi satu produk, kursus, jasa, atau kampanye iklan Meta & Google Ads.",
+    badge: "Mulai Rp 499rb",
+    tag: "High Converting"
+  },
+  {
+    title: "Company Profile Korporat",
+    desc: "Website multi-halaman untuk membangun reputasi perusahaan, klinik, yayasan, kantor hukum, atau lembaga profesional.",
+    badge: "Mulai Rp 999rb",
+    tag: "Brand Credibility"
+  },
+  {
+    title: "Toko Online (E-Commerce)",
+    desc: "Katalog produk lengkap dengan tombol checkout WhatsApp, fitur kategori, filter, dan hitung ongkos kirim.",
+    badge: "Mulai Rp 1.499rb",
+    tag: "Online Store"
+  },
+  {
+    title: "Custom Web App / Portal",
+    desc: "Website sistem informasi khusus, booking system, dashboard data, atau portal keanggotaan sesuai alur bisnis Anda.",
+    badge: "Mulai Rp 1.999rb",
+    tag: "Custom Solutions"
+  }
+];
+---
+
+<Layout 
+  title="Jasa Pembuatan Website Profesional & Cepat - BANAYA.ID"
+  description="Jasa pembuatan website murah dan profesional untuk UMKM, Company Profile, Toko Online, dan Landing Page dengan performa cepat, SEO friendly, dan gratis domain."
+>
+  <Navbar activePage="website" />
+
+  <main>
+    <!-- Header Hero -->
+    <section class="section service-hero">
+      <div class="container text-center">
+        <div class="section-badge cyan">
+          <span>🌐 Jasa Pembuatan Website BANAYA.ID</span>
+        </div>
+        <h1 class="hero-page-title">
+          Website Modern, Super Cepat &amp; <br />
+          <span class="text-gradient-cyan">Siap Tingkatkan Omset Bisnis Anda</span>
+        </h1>
+        <p class="hero-page-subtitle">
+          Bangun kehadiran digital yang kredibel dan memikat calon pelanggan. Kami mendesain website berkecepatan tinggi dengan estetika masa kini, garansi revisi, dan dukungan purna jual terpercaya.
+        </p>
+
+        <div class="hero-cta-group">
+          <a 
+            href="https://wa.me/6281234567890?text=Halo%20BANAYA.ID,%20saya%20tertarik%20untuk%20konsultasi%20pembuatan%20Website%20Bisnis" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            class="btn btn-primary btn-lg"
+          >
+            <span>Konsultasi Proyek Website</span>
+          </a>
+          <a href="#paket-harga" class="btn btn-outline btn-lg">
+            <span>Lihat Paket &amp; Biaya</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Jenis Website yang Kami Kerjakan -->
+    <section class="section types-section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-badge cyan"><span>Solusi Kebutuhan Web</span></div>
+          <h2 class="section-title">Jenis Website yang Siap Kami Bangun</h2>
+        </div>
+
+        <div class="grid-2 types-grid">
+          {webTypes.map((type) => (
+            <div class="glass-card type-card glow-cyan">
+              <div class="type-card-top">
+                <span class="type-tag">{type.tag}</span>
+                <span class="type-price-badge">{type.badge}</span>
+              </div>
+              <h3 class="type-title">{type.title}</h3>
+              <p class="type-desc">{type.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Keunggulan Website Kami -->
+    <section class="section web-features-section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-badge cyan"><span>Standar Kualitas</span></div>
+          <h2 class="section-title">Standar Pembuatan Website di BANAYA.ID</h2>
+        </div>
+
+        <div class="grid-3 web-features-grid">
+          {webFeatures.map((f) => (
+            <div class="glass-card feat-card glow-cyan">
+              <div class="feat-icon">{f.icon}</div>
+              <h3 class="feat-title">{f.title}</h3>
+              <p class="feat-desc">{f.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Tables & Calculator -->
+    <PricingTables defaultService="website" showHeader={true} />
+    <PricingCalculator />
+
+    <!-- Portfolio Website -->
+    <PortfolioSection initialFilter="website" showAllHeader={true} />
+
+    <!-- FAQ & Contact -->
+    <FAQ />
+    <ContactSection />
+  </main>
+
+  <Footer />
+  <WhatsAppFloating />
+</Layout>
+
+<style>
+  .service-hero {
+    padding-top: 4.5rem;
+    padding-bottom: 4rem;
+    text-align: center;
+  }
+
+  .hero-page-title {
+    max-width: 900px;
+    margin: 1.25rem auto 1.25rem auto;
+  }
+
+  .hero-page-subtitle {
+    max-width: 720px;
+    margin: 0 auto 2.25rem auto;
+    font-size: 1.15rem;
+    line-height: 1.7;
+    color: #cbd5e1;
+  }
+
+  .hero-cta-group {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .types-grid {
+    gap: 1.75rem;
+  }
+
+  .type-card {
+    display: flex;
+    flex-direction: column;
+    padding: 2rem;
+  }
+
+  .type-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+  }
+
+  .type-tag {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--accent-cyan);
+    letter-spacing: 0.05em;
+  }
+
+  .type-price-badge {
+    background: rgba(0, 242, 254, 0.15);
+    border: 1px solid rgba(0, 242, 254, 0.3);
+    color: #ffffff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--radius-full);
+  }
+
+  .type-title {
+    font-size: 1.35rem;
+    color: #ffffff;
+    margin-bottom: 0.6rem;
+  }
+
+  .type-desc {
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+  }
+
+  .feat-card {
+    padding: 1.75rem;
+  }
+
+  .feat-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .feat-title {
+    font-size: 1.15rem;
+    color: #ffffff;
+    margin-bottom: 0.5rem;
+  }
+
+  .feat-desc {
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: var(--text-muted);
+  }
+</style>

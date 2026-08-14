@@ -1,0 +1,259 @@
+---
+---
+
+<section id="kontak" class="section contact-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge cyan">
+        <span>📬 Hubungi Kami</span>
+      </div>
+      <h2 class="section-title">
+        Siap Memulai Proyek Anda? <br />
+        <span class="text-gradient-cyan">Konsultasikan Bersama Tim BANAYA.ID</span>
+      </h2>
+      <p class="section-subtitle">
+        Isi formulir singkat di bawah ini atau chat langsung via WhatsApp. Kami akan merespons dalam hitungan menit!
+      </p>
+    </div>
+
+    <div class="contact-grid">
+      <!-- Contact Info Cards Left -->
+      <div class="contact-info-panel">
+        <div class="glass-card contact-info-card glow-cyan">
+          <div class="info-icon">💬</div>
+          <div>
+            <h4>Chat WhatsApp Resmi</h4>
+            <p>Respon kilat 08.00 - 23.00 WIB</p>
+            <a href="https://wa.me/6281234567890" target="_blank" class="contact-link">+62 812-3456-7890</a>
+          </div>
+        </div>
+
+        <div class="glass-card contact-info-card glow-gold">
+          <div class="info-icon">📧</div>
+          <div>
+            <h4>Email Bisnis</h4>
+            <p>Untuk proposal &amp; penawaran formal</p>
+            <a href="mailto:halo@banaya.id" class="contact-link">halo@banaya.id</a>
+          </div>
+        </div>
+
+        <div class="glass-card contact-info-card glow-purple">
+          <div class="info-icon">📱</div>
+          <div>
+            <h4>Media Sosial &amp; Portofolio</h4>
+            <p>Instagram &amp; TikTok Resmi</p>
+            <span class="contact-link">@banaya.id</span>
+          </div>
+        </div>
+
+        <div class="guarantee-box">
+          <span class="g-icon">🛡️</span>
+          <p><strong>100% Bebas Konsultasi Awal</strong>. Jangan ragu berdiskusi tentang ide, anggaran, dan target deadline Anda.</p>
+        </div>
+      </div>
+
+      <!-- Contact Form Right -->
+      <div class="glass-card-elevated contact-form-card">
+        <h3 class="form-title">Kirim Pesan Cepat</h3>
+        <p class="form-desc">Formulir ini akan otomatis mengarahkan format pesan rapi ke WhatsApp kami:</p>
+
+        <form id="quickContactForm" class="contact-form">
+          <div class="form-group">
+            <label for="cName">Nama Lengkap / Panggilan:</label>
+            <input type="text" id="cName" placeholder="Contoh: Sarah / Bpk. Hendra" required class="form-input" />
+          </div>
+
+          <div class="form-group">
+            <label for="cService">Layanan yang Dibutuhkan:</label>
+            <select id="cService" class="form-input" required>
+              <option value="Jasa Pembuatan Website">🌐 Jasa Pembuatan Website</option>
+              <option value="Jasa Undangan Digital">💌 Jasa Undangan Digital</option>
+              <option value="Jasa Joki Tugas & IT">🎓 Jasa Joki Tugas &amp; Coding IT</option>
+              <option value="Jasa Editing & Desain Grafis">🎨 Jasa Editing &amp; Desain Grafis</option>
+              <option value="Lainnya / Konsultasi Dulu">💡 Lainnya / Mau Konsultasi Dulu</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="cDeadline">Target Waktu / Deadline:</label>
+            <input type="text" id="cDeadline" placeholder="Contoh: 3 hari lagi / Urgent 24 jam / Santai" class="form-input" />
+          </div>
+
+          <div class="form-group">
+            <label for="cMessage">Ceritakan Kebutuhan Anda:</label>
+            <textarea id="cMessage" rows="4" placeholder="Jelaskan secara singkat fitur atau materi yang Anda inginkan..." class="form-input"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg w-full">
+            <span>Kirim Pesan ke WhatsApp</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact-section {
+    position: relative;
+    background: radial-gradient(circle at 80% 50%, rgba(0, 242, 254, 0.05) 0%, transparent 60%);
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 2.5rem;
+    max-width: 1040px;
+    margin: 0 auto;
+    align-items: flex-start;
+  }
+
+  .contact-info-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .contact-info-card {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1.5rem;
+  }
+
+  .info-icon {
+    font-size: 2.2rem;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .contact-info-card h4 {
+    font-size: 1.05rem;
+    color: #ffffff;
+    margin-bottom: 0.2rem;
+  }
+
+  .contact-info-card p {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 0.35rem;
+  }
+
+  .contact-link {
+    font-family: var(--font-heading);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--accent-cyan);
+  }
+
+  .guarantee-box {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 1.25rem;
+    border-radius: var(--radius-md);
+    background: rgba(16, 185, 129, 0.08);
+    border: 1px solid rgba(16, 185, 129, 0.25);
+  }
+
+  .g-icon {
+    font-size: 1.8rem;
+    flex-shrink: 0;
+  }
+
+  .guarantee-box p {
+    font-size: 0.85rem;
+    color: #cbd5e1;
+    line-height: 1.4;
+  }
+
+  .contact-form-card {
+    border-radius: var(--radius-lg);
+    padding: 2.5rem;
+  }
+
+  .form-title {
+    font-size: 1.45rem;
+    color: #ffffff;
+    margin-bottom: 0.4rem;
+  }
+
+  .form-desc {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    margin-bottom: 1.75rem;
+  }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .form-group label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #cbd5e1;
+  }
+
+  .form-input {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border-radius: var(--radius-sm);
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid var(--border-subtle);
+    color: #ffffff;
+    outline: none;
+    transition: all 0.2s ease;
+  }
+
+  .form-input:focus {
+    border-color: var(--accent-cyan);
+    box-shadow: 0 0 15px rgba(0, 242, 254, 0.25);
+    background: rgba(0, 0, 0, 0.6);
+  }
+
+  .w-full {
+    width: 100%;
+  }
+
+  @media (max-width: 850px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  function setupContactForm() {
+    const form = document.getElementById('quickContactForm') as HTMLFormElement;
+    if (!form) return;
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = (document.getElementById('cName') as HTMLInputElement)?.value;
+      const srv = (document.getElementById('cService') as HTMLSelectElement)?.value;
+      const deadline = (document.getElementById('cDeadline') as HTMLInputElement)?.value;
+      const msg = (document.getElementById('cMessage') as HTMLTextAreaElement)?.value;
+
+      let waText = `Halo BANAYA.ID, saya ingin konsultasi:\n\n`;
+      waText += `👤 *Nama:* ${name}\n`;
+      waText += `📌 *Layanan:* ${srv}\n`;
+      if (deadline) waText += `⏱️ *Target Deadline:* ${deadline}\n`;
+      if (msg) waText += `📝 *Keterangan:* ${msg}\n\n`;
+      waText += `Mohon info estimasi biaya dan waktu pengerjaan. Terima kasih!`;
+
+      const waUrl = `https://wa.me/6281234567890?text=${encodeURIComponent(waText)}`;
+      window.open(waUrl, '_blank');
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', setupContactForm);
+</script>

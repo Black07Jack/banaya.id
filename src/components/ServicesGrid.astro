@@ -1,0 +1,209 @@
+---
+import { services } from '../data/services';
+---
+
+<section id="layanan" class="section services-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge cyan">
+        <span>✨ 4 Pilar Solusi BANAYA.ID</span>
+      </div>
+      <h2 class="section-title">
+        Layanan Lengkap untuk Segala Kebutuhan <br />
+        <span class="text-gradient-cyan">Digital, Momen Bahagia &amp; Kreativitas</span>
+      </h2>
+      <p class="section-subtitle">
+        Pilih layanan yang Anda butuhkan. Kami menjamin pengerjaan profesional, cepat, komunikasi transparan, dan garansi revisi bebas pusing.
+      </p>
+    </div>
+
+    <div class="grid-2 services-grid">
+      {services.map((service) => (
+        <div class={`glass-card service-card ${service.accentGlow}`}>
+          <div class="service-card-header">
+            <div class={`service-icon-box ${service.theme}`} set:html={service.icon} />
+            <div class="service-header-right">
+              <span class={`section-badge ${service.badgeClass} service-pill-badge`}>
+                {service.badge}
+              </span>
+              <div class="service-price-tag">
+                <span class="price-label">{service.priceLabel}</span>
+                <span class="price-val">Rp {service.startingPrice}</span>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="service-title">{service.title}</h3>
+          <p class="service-desc">{service.description}</p>
+
+          <div class="service-features-list">
+            <h4>Fitur &amp; Keunggulan Utama:</h4>
+            <ul>
+              {service.features.map((feat) => (
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="check-icon">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  <span>{feat}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="service-card-footer">
+            <a href={`/${service.slug}`} class="btn btn-outline btn-sm">
+              <span>Detail &amp; Portofolio</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </a>
+
+            <a 
+              href={`https://wa.me/6281234567890?text=${encodeURIComponent(service.whatsappTemplate)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class={`btn ${service.btnClass} btn-sm`}
+            >
+              <span>Pesan via WA</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+            </a>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .services-section {
+    position: relative;
+  }
+
+  .service-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+  }
+
+  .service-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .service-icon-box {
+    width: 62px;
+    height: 62px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-glass);
+    flex-shrink: 0;
+  }
+
+  .service-icon-box.cyan { color: var(--accent-cyan); background: rgba(0, 242, 254, 0.1); border-color: rgba(0, 242, 254, 0.3); }
+  .service-icon-box.gold { color: var(--accent-gold); background: rgba(255, 210, 0, 0.1); border-color: rgba(255, 210, 0, 0.3); }
+  .service-icon-box.emerald { color: var(--accent-emerald); background: rgba(16, 185, 129, 0.1); border-color: rgba(16, 185, 129, 0.3); }
+  .service-icon-box.purple { color: var(--accent-purple); background: rgba(168, 85, 247, 0.1); border-color: rgba(168, 85, 247, 0.3); }
+
+  .service-header-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.4rem;
+  }
+
+  .service-pill-badge {
+    margin-bottom: 0;
+    font-size: 0.72rem;
+    padding: 0.25rem 0.75rem;
+  }
+
+  .service-price-tag {
+    text-align: right;
+  }
+
+  .price-label {
+    display: block;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+  }
+
+  .price-val {
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #ffffff;
+  }
+
+  .service-title {
+    font-size: 1.45rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .service-desc {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+  }
+
+  .service-features-list {
+    background: rgba(0, 0, 0, 0.25);
+    border-radius: var(--radius-md);
+    padding: 1.25rem;
+    margin-bottom: 2rem;
+    border: 1px solid var(--border-subtle);
+    flex-grow: 1;
+  }
+
+  .service-features-list h4 {
+    font-size: 0.85rem;
+    color: #ffffff;
+    margin-bottom: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .service-features-list ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .service-features-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    font-size: 0.88rem;
+    color: var(--text-main);
+    line-height: 1.4;
+  }
+
+  .check-icon {
+    color: var(--accent-emerald);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .service-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  @media (max-width: 580px) {
+    .service-card-footer {
+      flex-direction: column;
+    }
+    .service-card-footer .btn {
+      width: 100%;
+    }
+  }
+</style>

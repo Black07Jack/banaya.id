@@ -1,0 +1,120 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import PricingTables from '../components/PricingTables.astro';
+import PricingCalculator from '../components/PricingCalculator.astro';
+import PortfolioSection from '../components/PortfolioSection.astro';
+import FAQ from '../components/FAQ.astro';
+import ContactSection from '../components/ContactSection.astro';
+import WhatsAppFloating from '../components/WhatsAppFloating.astro';
+import Footer from '../components/Footer.astro';
+
+const taskSubjects = [
+  { icon: "💻", title: "Coding & Pemrograman", desc: "HTML/CSS/JS, PHP, Laravel, Python, C++, Java, Flutter, Dart, React, SQL Database & API." },
+  { icon: "📄", title: "Makalah & Review Jurnal", desc: "Penulisan makalah ilmiah, tinjauan pustaka, format IEEE/APA, dan lolos Turnitin." },
+  { icon: "📊", title: "Slide PPT Presentasi", desc: "Desain presentasi PowerPoint & Canva yang visual, animasi halus, dan siap dipresentasikan." },
+  { icon: "🎓", title: "Skripsi & Tugas Akhir IT", desc: "Aplikasi full source code, laporan bab 1-5, diagram alur, dan bimbingan simulasi sidang." },
+  { icon: "⚡", title: "Tugas Kilat Mepet (< 12 Jam)", desc: "Layanan express untuk deadline darurat dengan jaminan selesai tepat waktu." },
+  { icon: "🔒", title: "Kerahasiaan 100% Terjamin", desc: "Identitas dan asal kampus Anda dijamin aman tanpa risiko kebocoran data." }
+];
+---
+
+<Layout 
+  title="Jasa Joki Tugas Kuliah & Coding IT Terpercaya - BANAYA.ID"
+  description="Bantuan pengerjaan tugas kuliah, coding pemrograman, pembuatan website praktikum, makalah, PPT, hingga skripsi IT. Cepat, bergaransi nilai, lolos Turnitin, dan privasi 100% aman."
+>
+  <Navbar activePage="tugas" />
+
+  <main>
+    <section class="section task-hero">
+      <div class="container text-center">
+        <div class="section-badge emerald">
+          <span>🎓 Jasa Joki Tugas &amp; Coding IT BANAYA.ID</span>
+        </div>
+        <h1 class="hero-page-title">
+          Tugas Menumpuk &amp; Deadline Mepet? <br />
+          <span class="text-gradient-emerald">Selesaikan Bebas Pusing &amp; Bergaransi</span>
+        </h1>
+        <p class="hero-page-subtitle">
+          Bantuan pengerjaan tugas coding pemrograman, makalah ilmiah, presentasi, hingga skripsi IT oleh tim berpengalaman. Rapi, lolos uji plagiarism, dan privasi Anda terjamin 100%.
+        </p>
+
+        <div class="hero-cta-group">
+          <a 
+            href="https://wa.me/6281234567890?text=Halo%20BANAYA.ID,%20saya%20butuh%20bantuan%20joki%20tugas/coding%20dengan%20deadline..." 
+            target="_blank" 
+            rel="noopener noreferrer"
+            class="btn btn-emerald btn-lg"
+          >
+            <span>Konsultasi Tugas via WA</span>
+          </a>
+          <a href="#kalkulator-harga" class="btn btn-outline btn-lg">
+            <span>Hitung Estimasi Biaya</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kategori Tugas yang Dikerjakan -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-badge emerald"><span>Cakupan Layanan</span></div>
+          <h2 class="section-title">Solusi Tugas Kuliah &amp; Sekolah Terlengkap</h2>
+        </div>
+
+        <div class="grid-3">
+          {taskSubjects.map((s) => (
+            <div class="glass-card glow-emerald">
+              <div style="font-size: 2rem; margin-bottom: 1rem;">{s.icon}</div>
+              <h3 style="font-size: 1.15rem; color: #fff; margin-bottom: 0.5rem;">{s.title}</h3>
+              <p style="font-size: 0.88rem; line-height: 1.5; color: var(--text-muted);">{s.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Tables & Calculator -->
+    <PricingTables defaultService="joki-tugas" showHeader={true} />
+    <PricingCalculator />
+
+    <!-- Portfolio Joki Tugas -->
+    <PortfolioSection initialFilter="joki-tugas" showAllHeader={true} />
+
+    <!-- FAQ & Contact -->
+    <FAQ />
+    <ContactSection />
+  </main>
+
+  <Footer />
+  <WhatsAppFloating />
+</Layout>
+
+<style>
+  .task-hero {
+    padding-top: 4.5rem;
+    padding-bottom: 3.5rem;
+    text-align: center;
+  }
+
+  .hero-page-title {
+    max-width: 900px;
+    margin: 1.25rem auto 1.25rem auto;
+  }
+
+  .hero-page-subtitle {
+    max-width: 720px;
+    margin: 0 auto 2.25rem auto;
+    font-size: 1.15rem;
+    line-height: 1.7;
+    color: #cbd5e1;
+  }
+
+  .hero-cta-group {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+</style>

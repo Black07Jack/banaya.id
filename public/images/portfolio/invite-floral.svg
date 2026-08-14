@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" width="600" height="380">
+  <defs>
+    <linearGradient id="bgFloral" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#180e18" />
+      <stop offset="100%" stop-color="#2d172c" />
+    </linearGradient>
+    <linearGradient id="roseGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f472b6" />
+      <stop offset="50%" stop-color="#fb7185" />
+      <stop offset="100%" stop-color="#fda4af" />
+    </linearGradient>
+  </defs>
+  <rect width="600" height="380" rx="16" fill="url(#bgFloral)" />
+  <circle cx="300" cy="190" r="180" fill="#f472b6" opacity="0.12" />
+
+  <g transform="translate(185, 20)">
+    <rect x="0" y="0" width="230" height="340" rx="24" fill="#130913" stroke="url(#roseGradient)" stroke-width="2" />
+    <rect x="80" y="10" width="70" height="12" rx="6" fill="#291228" />
+
+    <rect x="15" y="32" width="200" height="295" rx="12" fill="#170d18" stroke="rgba(244,114,182,0.2)" stroke-width="1" />
+    
+    <text x="115" y="65" fill="#f472b6" font-family="serif" font-size="8" font-weight="bold" text-anchor="middle" letter-spacing="2">WEDDING INVITATION</text>
+    <text x="115" y="100" fill="url(#roseGradient)" font-family="serif" font-size="20" font-weight="bold" text-anchor="middle">Dimas &amp; Sarah</text>
+    <text x="115" y="120" fill="#fbcfe8" font-family="sans-serif" font-size="9" text-anchor="middle">Sabtu, 14 November 2026</text>
+
+    <!-- Floral Wreath Motif -->
+    <circle cx="115" cy="165" r="30" fill="#2d122b" stroke="#f472b6" stroke-width="1.5" />
+    <text x="115" y="173" fill="#f472b6" font-size="22" text-anchor="middle">🌸</text>
+
+    <!-- Photo Gallery Preview strip -->
+    <g transform="translate(25, 208)">
+      <rect x="0" y="0" width="55" height="36" rx="4" fill="#3b1739" stroke="#f472b6" />
+      <text x="27" y="22" fill="#f472b6" font-size="12" text-anchor="middle">📷</text>
+
+      <rect x="62" y="0" width="55" height="36" rx="4" fill="#3b1739" stroke="#f472b6" />
+      <text x="89" y="22" fill="#f472b6" font-size="12" text-anchor="middle">📷</text>
+
+      <rect x="124" y="0" width="55" height="36" rx="4" fill="#3b1739" stroke="#f472b6" />
+      <text x="151" y="22" fill="#f472b6" font-size="12" text-anchor="middle">📷</text>
+    </g>
+
+    <rect x="35" y="260" width="160" height="26" rx="13" fill="url(#roseGradient)" />
+    <text x="115" y="277" fill="#180e18" font-family="sans-serif" font-size="9" font-weight="bold" text-anchor="middle">💌 Buka Undangan</text>
+
+    <rect x="35" y="292" width="160" height="20" rx="10" fill="#1f2937" stroke="rgba(255,255,255,0.1)" />
+    <text x="115" y="306" fill="#cbd5e1" font-family="sans-serif" font-size="8" text-anchor="middle">📍 Rute Lokasi (Google Maps)</text>
+  </g>
+
+  <g transform="translate(45, 120)">
+    <rect x="0" y="0" width="120" height="65" rx="8" fill="#201020" stroke="#f472b6" />
+    <text x="15" y="25" fill="#f472b6" font-size="14">💐</text>
+    <text x="15" y="42" fill="#ffffff" font-family="sans-serif" font-size="10" font-weight="bold">Tema Romantis</text>
+    <text x="15" y="55" fill="#fbcfe8" font-family="sans-serif" font-size="8">Kelopak Melayang</text>
+  </g>
+</svg>

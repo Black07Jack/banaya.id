@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" width="600" height="380">
+  <defs>
+    <linearGradient id="bgCoffee" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#1e293b" />
+    </linearGradient>
+    <linearGradient id="glowCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00f2fe" />
+      <stop offset="100%" stop-color="#4facfe" />
+    </linearGradient>
+    <linearGradient id="goldCoffee" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#d97706" />
+    </linearGradient>
+  </defs>
+  <rect width="600" height="380" rx="16" fill="url(#bgCoffee)" />
+  <circle cx="520" cy="80" r="140" fill="#00f2fe" opacity="0.08" />
+  
+  <!-- Browser Window Mockup -->
+  <rect x="30" y="30" width="540" height="320" rx="12" fill="#090d16" stroke="rgba(255,255,255,0.12)" stroke-width="1.5" />
+  <!-- Browser Bar -->
+  <rect x="30" y="30" width="540" height="34" rx="12" fill="#131b2e" />
+  <circle cx="50" cy="47" r="4" fill="#ef4444" />
+  <circle cx="64" cy="47" r="4" fill="#f59e0b" />
+  <circle cx="78" cy="47" r="4" fill="#10b981" />
+  <rect x="110" y="39" width="300" height="16" rx="6" fill="rgba(255,255,255,0.06)" />
+  <text x="120" y="51" fill="#94a3b8" font-family="sans-serif" font-size="9">https://kopinusantara.id</text>
+
+  <!-- Website Content Preview -->
+  <!-- Hero Section -->
+  <rect x="50" y="80" width="260" height="24" rx="4" fill="url(#glowCyan)" opacity="0.9" />
+  <rect x="50" y="112" width="220" height="12" rx="3" fill="#cbd5e1" opacity="0.8" />
+  <rect x="50" y="132" width="180" height="10" rx="3" fill="#64748b" />
+  
+  <!-- Button CTA -->
+  <rect x="50" y="156" width="110" height="28" rx="14" fill="url(#goldCoffee)" />
+  <text x="70" y="174" fill="#ffffff" font-family="sans-serif" font-weight="bold" font-size="10">Pesan Biji Kopi</text>
+  
+  <rect x="170" y="156" width="100" height="28" rx="14" fill="none" stroke="#00f2fe" stroke-width="1.5" />
+  <text x="186" y="174" fill="#00f2fe" font-family="sans-serif" font-weight="bold" font-size="10">Lihat Menu</text>
+
+  <!-- Coffee Product Cards -->
+  <g transform="translate(50, 200)">
+    <rect x="0" y="0" width="150" height="125" rx="8" fill="#131b2e" stroke="rgba(255,255,255,0.08)" />
+    <circle cx="75" cy="45" r="28" fill="#f59e0b" opacity="0.2" />
+    <path d="M65 35 C65 25, 85 25, 85 35 C85 55, 65 55, 65 65 H85" fill="none" stroke="#f59e0b" stroke-width="2" />
+    <rect x="15" y="85" width="90" height="8" rx="2" fill="#f8fafc" />
+    <rect x="15" y="100" width="50" height="8" rx="2" fill="#00f2fe" />
+    <rect x="105" y="96" width="30" height="18" rx="9" fill="#25d366" />
+    <text x="113" y="109" fill="#ffffff" font-family="sans-serif" font-size="9" font-weight="bold">WA</text>
+  </g>
+
+  <g transform="translate(220, 200)">
+    <rect x="0" y="0" width="150" height="125" rx="8" fill="#131b2e" stroke="rgba(255,255,255,0.08)" />
+    <circle cx="75" cy="45" r="28" fill="#00f2fe" opacity="0.2" />
+    <rect x="15" y="85" width="90" height="8" rx="2" fill="#f8fafc" />
+    <rect x="15" y="100" width="50" height="8" rx="2" fill="#00f2fe" />
+    <rect x="105" y="96" width="30" height="18" rx="9" fill="#25d366" />
+    <text x="113" y="109" fill="#ffffff" font-family="sans-serif" font-size="9" font-weight="bold">WA</text>
+  </g>
+
+  <!-- Right Visual Mockup -->
+  <g transform="translate(390, 85)">
+    <rect x="0" y="0" width="160" height="240" rx="10" fill="#1a253c" stroke="#00f2fe" stroke-width="1.5" opacity="0.9" />
+    <circle cx="80" cy="80" r="50" fill="url(#goldCoffee)" opacity="0.8" />
+    <text x="80" y="86" fill="#ffffff" font-family="sans-serif" font-size="30" text-anchor="middle">☕</text>
+    <rect x="25" y="150" width="110" height="10" rx="3" fill="#ffffff" />
+    <rect x="35" y="170" width="90" height="8" rx="2" fill="#94a3b8" />
+    <rect x="25" y="195" width="110" height="24" rx="12" fill="#00f2fe" />
+    <text x="80" y="211" fill="#090d16" font-family="sans-serif" font-size="10" font-weight="bold" text-anchor="middle">Checkout 1-Click</text>
+  </g>
+</svg>

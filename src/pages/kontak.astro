@@ -1,0 +1,62 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import ContactSection from '../components/ContactSection.astro';
+import FAQ from '../components/FAQ.astro';
+import WhatsAppFloating from '../components/WhatsAppFloating.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout 
+  title="Hubungi Kami & Konsultasi Gratis - BANAYA.ID"
+  description="Hubungi tim BANAYA.ID untuk konsultasi gratis pembuatan website, undangan digital, joki tugas IT, dan editing desain grafis. Respon cepat via WhatsApp & Email."
+>
+  <Navbar activePage="kontak" />
+
+  <main>
+    <section class="section contact-hero">
+      <div class="container text-center">
+        <div class="section-badge cyan">
+          <span>📬 Layanan Pelanggan</span>
+        </div>
+        <h1 class="hero-page-title">
+          Konsultasikan Kebutuhan Anda <br />
+          <span class="text-gradient-cyan">Bersama Tim Ahli BANAYA.ID</span>
+        </h1>
+        <p class="hero-page-subtitle">
+          Kami siap membantu memberikan solusi terbaik sesuai kebutuhan dan anggaran Anda. Layanan konsultasi awal 100% gratis tanpa komitmen!
+        </p>
+      </div>
+    </section>
+
+    <!-- Contact Form & Direct Contacts -->
+    <ContactSection />
+
+    <!-- FAQ Accordion -->
+    <FAQ />
+  </main>
+
+  <Footer />
+  <WhatsAppFloating />
+</Layout>
+
+<style>
+  .contact-hero {
+    padding-top: 4.5rem;
+    padding-bottom: 2rem;
+    text-align: center;
+  }
+
+  .hero-page-title {
+    max-width: 900px;
+    margin: 1.25rem auto 1.25rem auto;
+  }
+
+  .hero-page-subtitle {
+    max-width: 720px;
+    margin: 0 auto 1.5rem auto;
+    font-size: 1.15rem;
+    line-height: 1.7;
+    color: #cbd5e1;
+  }
+</style>

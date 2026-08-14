@@ -1,0 +1,590 @@
+---
+import { pricingData } from '../data/pricing';
+---
+
+<section id="kalkulator-harga" class="section calc-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge emerald">
+        <span>⚡ Realtime Quote Generator</span>
+      </div>
+      <h2 class="section-title">
+        Kalkulator Estimasi Biaya &amp; <br />
+        <span class="text-gradient-rainbow">Pemesanan Instan ke WhatsApp</span>
+      </h2>
+      <p class="section-subtitle">
+        Pilih jenis layanan, paket dasar, serta fitur tambahan yang Anda perlukan. Dapatkan total biaya transparan dan pesan langsung hanya dalam 1 kali klik.
+      </p>
+    </div>
+
+    <div class="calc-wrapper glass-card-elevated">
+      <!-- Step 1: Select Service Category -->
+      <div class="calc-step-group">
+        <label class="calc-step-title">
+          <span class="step-num">1</span>
+          <span>Pilih Kategori Layanan:</span>
+        </label>
+        <div class="calc-service-tabs">
+          <button class="calc-tab-btn active" data-calc-service="website">
+            <span class="tab-icon">🌐</span>
+            <span class="tab-label">Jasa Website</span>
+          </button>
+          <button class="calc-tab-btn" data-calc-service="undangan-digital">
+            <span class="tab-icon">💌</span>
+            <span class="tab-label">Undangan Digital</span>
+          </button>
+          <button class="calc-tab-btn" data-calc-service="joki-tugas">
+            <span class="tab-icon">🎓</span>
+            <span class="tab-label">Joki Tugas &amp; IT</span>
+          </button>
+          <button class="calc-tab-btn" data-calc-service="editing-design">
+            <span class="tab-icon">🎨</span>
+            <span class="tab-label">Editing &amp; Desain</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 2: Select Package Base Tier -->
+      <div class="calc-step-group">
+        <label class="calc-step-title">
+          <span class="step-num">2</span>
+          <span>Pilih Paket Dasar:</span>
+        </label>
+        <div id="baseTierContainer" class="base-tier-grid">
+          <!-- Dynamically populated or rendered via script -->
+        </div>
+      </div>
+
+      <!-- Step 3: Select Optional Add-ons -->
+      <div class="calc-step-group">
+        <label class="calc-step-title">
+          <span class="step-num">3</span>
+          <span>Pilih Fitur / Opsi Tambahan (Opsional):</span>
+        </label>
+        <div id="addonsContainer" class="addons-grid">
+          <!-- Dynamically populated based on active service -->
+        </div>
+      </div>
+
+      <!-- Realtime Price Summary & Order Action Card -->
+      <div class="calc-summary-card">
+        <div class="summary-left">
+          <span class="summary-service-tag" id="summaryServiceTag">Layanan: Jasa Website</span>
+          <h3 class="summary-pkg-name" id="summaryPkgName">Business Pro</h3>
+          <ul class="summary-addons-list" id="summaryAddonsList">
+            <li>Paket Dasar: Rp 999.000</li>
+          </ul>
+        </div>
+
+        <div class="summary-right">
+          <div class="total-price-box">
+            <span class="total-label">Total Estimasi Biaya:</span>
+            <span class="total-amount" id="totalAmountDisplay">Rp 999.000</span>
+            <span class="tax-note">✓ Tanpa Biaya Tersembunyi • Termasuk Garansi Revisi</span>
+          </div>
+
+          <a 
+            id="btnOrderWhatsApp" 
+            href="#" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            class="btn btn-wa btn-lg order-wa-btn"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+            <span>Pesan Sekarang via WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Inject Pricing Data into client-side JS -->
+<script define:vars={{ rawPricingData: pricingData }}>
+  window.APP_PRICING_DATA = rawPricingData;
+</script>
+
+<style>
+  .calc-section {
+    position: relative;
+  }
+
+  .calc-wrapper {
+    max-width: 1040px;
+    margin: 0 auto;
+    border-radius: var(--radius-lg);
+    padding: 2.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2.25rem;
+  }
+
+  .calc-step-group {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+  }
+
+  .calc-step-title {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  .step-num {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--grad-cyan-blue);
+    color: #070a12;
+    font-weight: 900;
+    font-size: 0.95rem;
+  }
+
+  .calc-service-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+  }
+
+  .calc-tab-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    padding: 0.95rem 1rem;
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-main);
+    font-family: var(--font-heading);
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+  }
+
+  .calc-tab-btn:hover {
+    background: rgba(255, 255, 255, 0.09);
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+
+  .calc-tab-btn.active {
+    background: rgba(0, 242, 254, 0.12);
+    border-color: var(--accent-cyan);
+    color: #ffffff;
+    box-shadow: 0 0 20px rgba(0, 242, 254, 0.25);
+  }
+
+  .tab-icon {
+    font-size: 1.25rem;
+  }
+
+  /* Base Tier Selection Cards */
+  .base-tier-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+
+  .tier-card-btn {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 1.25rem;
+    border-radius: var(--radius-md);
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-main);
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    position: relative;
+  }
+
+  .tier-card-btn:hover {
+    border-color: var(--border-glass);
+    background: rgba(0, 0, 0, 0.5);
+  }
+
+  .tier-card-btn.selected {
+    border-color: var(--accent-cyan);
+    background: rgba(0, 242, 254, 0.08);
+    box-shadow: 0 0 20px rgba(0, 242, 254, 0.2);
+  }
+
+  .tier-badge {
+    align-self: flex-start;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.2rem 0.6rem;
+    border-radius: var(--radius-full);
+    background: rgba(255, 255, 255, 0.08);
+    margin-bottom: 0.5rem;
+  }
+
+  .tier-name {
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 0.35rem;
+  }
+
+  .tier-desc {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+    margin-bottom: 0.85rem;
+  }
+
+  .tier-price {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin-top: auto;
+  }
+
+  /* Addons Checkbox Grid */
+  .addons-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.85rem;
+  }
+
+  .addon-check-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.9rem 1.15rem;
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-subtle);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .addon-check-label:hover {
+    background: rgba(255, 255, 255, 0.07);
+  }
+
+  .addon-check-label.checked {
+    border-color: var(--accent-emerald);
+    background: rgba(16, 185, 129, 0.08);
+  }
+
+  .addon-left {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .addon-checkbox {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--accent-emerald);
+    cursor: pointer;
+  }
+
+  .addon-name {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: #ffffff;
+  }
+
+  .addon-price {
+    font-family: var(--font-heading);
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--accent-emerald);
+    white-space: nowrap;
+  }
+
+  /* Summary Card */
+  .calc-summary-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 2rem;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(135deg, rgba(16, 24, 40, 0.9) 0%, rgba(26, 38, 64, 0.9) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+  }
+
+  .summary-left {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .summary-service-tag {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent-cyan);
+  }
+
+  .summary-pkg-name {
+    font-size: 1.5rem;
+    color: #ffffff;
+  }
+
+  .summary-addons-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: 0.25rem;
+  }
+
+  .summary-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 1rem;
+  }
+
+  .total-price-box {
+    text-align: right;
+  }
+
+  .total-label {
+    display: block;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  .total-amount {
+    font-family: var(--font-heading);
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: #ffffff;
+    line-height: 1.1;
+  }
+
+  .tax-note {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--accent-emerald);
+    margin-top: 0.2rem;
+  }
+
+  .order-wa-btn {
+    white-space: nowrap;
+  }
+
+  @media (max-width: 900px) {
+    .calc-service-tabs {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .base-tier-grid {
+      grid-template-columns: 1fr;
+    }
+    .addons-grid {
+      grid-template-columns: 1fr;
+    }
+    .calc-summary-card {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .summary-right {
+      align-items: flex-start;
+      width: 100%;
+    }
+    .total-price-box {
+      text-align: left;
+    }
+    .order-wa-btn {
+      width: 100%;
+    }
+  }
+</style>
+
+<script>
+  function setupPricingCalculator() {
+    const pricingData = (window as any).APP_PRICING_DATA;
+    if (!pricingData) return;
+
+    let currentServiceKey = 'website';
+    let selectedTierIndex = 1; // Default to popular tier (index 1)
+    let selectedAddonIds = new Set<string>();
+
+    const serviceTabs = document.querySelectorAll('.calc-tab-btn');
+    const baseTierContainer = document.getElementById('baseTierContainer');
+    const addonsContainer = document.getElementById('addonsContainer');
+    const summaryServiceTag = document.getElementById('summaryServiceTag');
+    const summaryPkgName = document.getElementById('summaryPkgName');
+    const summaryAddonsList = document.getElementById('summaryAddonsList');
+    const totalAmountDisplay = document.getElementById('totalAmountDisplay');
+    const btnOrderWhatsApp = document.getElementById('btnOrderWhatsApp') as HTMLAnchorElement;
+
+    function parsePrice(str: string): number {
+      return parseInt(str.replace(/[^0-9]/g, ''), 10) || 0;
+    }
+
+    function formatRupiah(num: number): string {
+      return 'Rp ' + num.toLocaleString('id-ID');
+    }
+
+    function renderTiers() {
+      if (!baseTierContainer) return;
+      const srvData = pricingData[currentServiceKey];
+      if (!srvData) return;
+
+      baseTierContainer.innerHTML = '';
+      srvData.packages.forEach((pkg: any, idx: number) => {
+        const isSelected = idx === selectedTierIndex;
+        const btn = document.createElement('button');
+        btn.className = `tier-card-btn ${isSelected ? 'selected' : ''}`;
+        btn.innerHTML = `
+          ${pkg.badge ? `<span class="tier-badge">${pkg.badge}</span>` : ''}
+          <div class="tier-name">${pkg.name}</div>
+          <div class="tier-desc">${pkg.description}</div>
+          <div class="tier-price">Rp ${pkg.price} <span style="font-size:0.75rem; font-weight:normal; color:#94a3b8;">/${pkg.period}</span></div>
+        `;
+        btn.addEventListener('click', () => {
+          selectedTierIndex = idx;
+          renderTiers();
+          calculateTotal();
+        });
+        baseTierContainer.appendChild(btn);
+      });
+    }
+
+    function renderAddons() {
+      if (!addonsContainer) return;
+      const srvData = pricingData[currentServiceKey];
+      if (!srvData || !srvData.calculatorOptions) {
+        addonsContainer.innerHTML = '<p style="color:#94a3b8; font-size:0.88rem;">Tidak ada opsi tambahan untuk layanan ini.</p>';
+        return;
+      }
+
+      addonsContainer.innerHTML = '';
+      srvData.calculatorOptions.forEach((opt: any) => {
+        const isChecked = selectedAddonIds.has(opt.id);
+        const label = document.createElement('label');
+        label.className = `addon-check-label ${isChecked ? 'checked' : ''}`;
+        label.innerHTML = `
+          <div class="addon-left">
+            <input type="checkbox" class="addon-checkbox" ${isChecked ? 'checked' : ''} value="${opt.id}" />
+            <span class="addon-name">${opt.name}</span>
+          </div>
+          <span class="addon-price">+${formatRupiah(opt.price)}</span>
+        `;
+
+        const checkbox = label.querySelector('input');
+        checkbox?.addEventListener('change', (e) => {
+          if ((e.target as HTMLInputElement).checked) {
+            selectedAddonIds.add(opt.id);
+            label.classList.add('checked');
+          } else {
+            selectedAddonIds.delete(opt.id);
+            label.classList.remove('checked');
+          }
+          calculateTotal();
+        });
+
+        addonsContainer.appendChild(label);
+      });
+    }
+
+    function calculateTotal() {
+      const srvData = pricingData[currentServiceKey];
+      if (!srvData) return;
+
+      const pkg = srvData.packages[selectedTierIndex] || srvData.packages[0];
+      const basePrice = parsePrice(pkg.price);
+      let extraPrice = 0;
+
+      const activeAddonNames: string[] = [];
+
+      srvData.calculatorOptions?.forEach((opt: any) => {
+        if (selectedAddonIds.has(opt.id)) {
+          extraPrice += opt.price;
+          activeAddonNames.push(`${opt.name} (+${formatRupiah(opt.price)})`);
+        }
+      });
+
+      const grandTotal = basePrice + extraPrice;
+
+      // Update Summary UI
+      if (summaryServiceTag) {
+        const serviceTitles: Record<string, string> = {
+          'website': 'Layanan: Jasa Pembuatan Website',
+          'undangan-digital': 'Layanan: Jasa Undangan Digital',
+          'joki-tugas': 'Layanan: Joki Tugas & Coding IT',
+          'editing-design': 'Layanan: Editing & Desain Grafis'
+        };
+        summaryServiceTag.textContent = serviceTitles[currentServiceKey] || currentServiceKey;
+      }
+
+      if (summaryPkgName) summaryPkgName.textContent = pkg.name;
+
+      if (summaryAddonsList) {
+        summaryAddonsList.innerHTML = `<li>• Paket Dasar: Rp ${pkg.price}</li>`;
+        activeAddonNames.forEach(name => {
+          summaryAddonsList.innerHTML += `<li>• ${name}</li>`;
+        });
+      }
+
+      if (totalAmountDisplay) {
+        totalAmountDisplay.textContent = formatRupiah(grandTotal);
+      }
+
+      // Generate WhatsApp Link with prefilled order template
+      if (btnOrderWhatsApp) {
+        const srvName = summaryServiceTag?.textContent?.replace('Layanan: ', '') || 'Layanan';
+        let waText = `Halo BANAYA.ID, saya ingin memesan:\n\n`;
+        waText += `📌 *Layanan:* ${srvName}\n`;
+        waText += `📦 *Paket:* ${pkg.name} (Rp ${pkg.price})\n`;
+        if (activeAddonNames.length > 0) {
+          waText += `➕ *Opsi Tambahan:*\n`;
+          activeAddonNames.forEach(a => waText += `   - ${a}\n`);
+        }
+        waText += `\n💰 *Total Estimasi Biaya:* ${formatRupiah(grandTotal)}\n\n`;
+        waText += `Mohon info langkah selanjutnya untuk memulai pengerjaan. Terima kasih!`;
+
+        btnOrderWhatsApp.href = `https://wa.me/6281234567890?text=${encodeURIComponent(waText)}`;
+      }
+    }
+
+    // Tab Switching
+    serviceTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        serviceTabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+
+        const newServiceKey = tab.getAttribute('data-calc-service') || 'website';
+        if (newServiceKey !== currentServiceKey) {
+          currentServiceKey = newServiceKey;
+          selectedTierIndex = 0; // Default first or popular
+          selectedAddonIds.clear();
+          renderTiers();
+          renderAddons();
+          calculateTotal();
+        }
+      });
+    });
+
+    // Initialize default state
+    renderTiers();
+    renderAddons();
+    calculateTotal();
+  }
+
+  document.addEventListener('DOMContentLoaded', setupPricingCalculator);
+</script>

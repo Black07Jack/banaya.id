@@ -1,0 +1,66 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import PortfolioSection from '../components/PortfolioSection.astro';
+import Testimonials from '../components/Testimonials.astro';
+import ContactSection from '../components/ContactSection.astro';
+import WhatsAppFloating from '../components/WhatsAppFloating.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout 
+  title="Galeri Portofolio Hasil Kerja & Proyek - BANAYA.ID"
+  description="Kumpulan portofolio website modern, undangan digital elegan, tugas pemrograman praktikum, dan desain grafis yang telah selesai dikerjakan oleh BANAYA.ID."
+>
+  <Navbar activePage="portofolio" />
+
+  <main>
+    <section class="section portfolio-hero">
+      <div class="container text-center">
+        <div class="section-badge purple">
+          <span>🎨 Galeri Karya BANAYA.ID</span>
+        </div>
+        <h1 class="hero-page-title">
+          Koleksi Karya Terbaik &amp; <br />
+          <span class="text-gradient-purple">Bukti Nyata Kualitas Layanan Kami</span>
+        </h1>
+        <p class="hero-page-subtitle">
+          Telusuri berbagai hasil proyek website bisnis, undangan pernikahan digital, tugas coding informatika, dan desain kreatif yang telah kami selesaikan dengan rating bintang 5.
+        </p>
+      </div>
+    </section>
+
+    <!-- Filterable Portfolio Grid -->
+    <PortfolioSection initialFilter="all" showAllHeader={false} />
+
+    <!-- Testimonials Section -->
+    <Testimonials />
+
+    <!-- Direct Contact -->
+    <ContactSection />
+  </main>
+
+  <Footer />
+  <WhatsAppFloating />
+</Layout>
+
+<style>
+  .portfolio-hero {
+    padding-top: 4.5rem;
+    padding-bottom: 2rem;
+    text-align: center;
+  }
+
+  .hero-page-title {
+    max-width: 900px;
+    margin: 1.25rem auto 1.25rem auto;
+  }
+
+  .hero-page-subtitle {
+    max-width: 720px;
+    margin: 0 auto 1.5rem auto;
+    font-size: 1.15rem;
+    line-height: 1.7;
+    color: #cbd5e1;
+  }
+</style>

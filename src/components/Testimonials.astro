@@ -1,0 +1,138 @@
+---
+import { testimonials } from '../data/testimonials';
+---
+
+<section id="testimoni" class="section testimonials-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge gold">
+        <span>💬 Ulasan &amp; Bukti Nyata</span>
+      </div>
+      <h2 class="section-title">
+        Apa Kata Klien yang Telah <br />
+        <span class="text-gradient-gold">Bekerja Sama dengan BANAYA.ID?</span>
+      </h2>
+      <p class="section-subtitle">
+        Kepercayaan dan senyum kepuasan klien adalah prioritas nomor satu kami di setiap proyek yang kami tangani.
+      </p>
+    </div>
+
+    <div class="grid-3 testimonials-grid">
+      {testimonials.map((testi) => (
+        <div class="glass-card testimonial-card glow-gold">
+          <div class="testi-top">
+            <div class="stars-row">
+              {Array.from({ length: testi.rating }).map(() => (
+                <span class="star-icon">★</span>
+              ))}
+            </div>
+            <span class={`section-badge ${testi.serviceBadge} testi-service-badge`}>
+              {testi.service}
+            </span>
+          </div>
+
+          <p class="testi-quote">"{testi.review}"</p>
+
+          <div class="testi-author">
+            <div class="author-avatar" style={`background: ${testi.avatarBg}`}>
+              <span>{testi.initials}</span>
+            </div>
+            <div class="author-meta">
+              <h4 class="author-name">{testi.name}</h4>
+              <span class="author-role">{testi.role}</span>
+              <span class="testi-date">{testi.date}</span>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .testimonials-section {
+    position: relative;
+    background: radial-gradient(circle at 50% 50%, rgba(255, 210, 0, 0.04) 0%, transparent 60%);
+  }
+
+  .testimonial-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 2rem 1.75rem;
+    height: 100%;
+  }
+
+  .testi-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.25rem;
+  }
+
+  .stars-row {
+    color: var(--accent-gold);
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+  }
+
+  .testi-service-badge {
+    margin-bottom: 0;
+    font-size: 0.7rem;
+    padding: 0.2rem 0.6rem;
+  }
+
+  .testi-quote {
+    font-size: 0.94rem;
+    line-height: 1.6;
+    color: #e2e8f0;
+    margin-bottom: 1.75rem;
+    font-style: italic;
+    flex-grow: 1;
+  }
+
+  .testi-author {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .author-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 0.95rem;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  }
+
+  .author-meta {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .author-name {
+    font-size: 0.95rem;
+    color: #ffffff;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .author-role {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  .testi-date {
+    font-size: 0.7rem;
+    color: var(--text-dim);
+  }
+</style>
